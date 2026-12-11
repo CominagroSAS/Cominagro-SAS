@@ -37,7 +37,7 @@ export default function Contacto() {
       correo: form.correo || 'No especificado',
       telefono: form.telefono,
       producto: form.producto,
-      cantidad: form.cantidad || 'No especificada',
+      cantidad: form.cantidad,
       mensaje: form.mensaje,
     }
 
@@ -222,15 +222,16 @@ export default function Contacto() {
                 </div>
 
                 <div className={styles.group}>
-                  <label>Cantidad estimada</label>
-                  <input
-                    type="text"
-                    name="cantidad"
-                    value={form.cantidad}
-                    onChange={handleChange}
-                    placeholder="Ej: 10 m³ de arena, 500 bloques…"
-                  />
-                </div>
+  <label>Cantidad estimada *</label>
+  <input
+    type="text"
+    name="cantidad"
+    value={form.cantidad}
+    onChange={handleChange}
+    placeholder="Ej: 10 m³ de arena, 500 bloques…"
+    required
+  />
+</div>
 
                 <div className={styles.group}>
                   <label>Descripción del proyecto *</label>

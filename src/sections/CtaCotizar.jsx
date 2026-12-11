@@ -7,6 +7,7 @@ const initialForm = {
   nombre: '',
   telefono: '',
   producto: '',
+  cantidad: '',
   correo: '',
   mensaje: '',
 }
@@ -35,7 +36,7 @@ export default function CtaCotizar() {
       correo: form.correo || 'No especificado',
       telefono: form.telefono || 'No especificado',
       producto: form.producto,
-      cantidad: 'No especificada',
+      cantidad: form.cantidad,
       mensaje: form.mensaje,
     }
 
@@ -130,35 +131,38 @@ export default function CtaCotizar() {
               </div>
 
               <div className={styles.row2}>
-                <div className={styles.group}>
-                  <label>Producto de interés *</label>
-                  <select
-                    name="producto"
-                    value={form.producto}
-                    onChange={handleChange}
-                    required
-                  >
-                    <option value="" disabled>Seleccionar…</option>
-                    <option value="Arena negra">Arena negra</option>
-                    <option value="Arena blanca">Arena blanca</option>
-                    <option value="Granzón">Granzón</option>
-                    <option value="Bloques en arcilla">Bloques en arcilla</option>
-                    <option value="Ladrillos">Ladrillos</option>
-                    <option value="Adoquines / Prefabricados">Adoquines / Prefabricados</option>
-                    <option value="Varios productos">Varios productos</option>
-                  </select>
-                </div>
-                <div className={styles.group}>
-                  <label>Correo electrónico</label>
-                  <input
-                    type="email"
-                    name="correo"
-                    value={form.correo}
-                    onChange={handleChange}
-                    placeholder="correo@ejemplo.com"
-                  />
-                </div>
-              </div>
+  <div className={styles.group}>
+    <label>Producto de interés *</label>
+    <select
+      name="producto"
+      value={form.producto}
+      onChange={handleChange}
+      required
+    >
+      <option value="" disabled>Seleccionar…</option>
+      <option value="Arena negra">Arena negra</option>
+      <option value="Arena blanca">Arena blanca</option>
+      <option value="Granzón">Granzón</option>
+      <option value="Bloques en arcilla">Bloques en arcilla</option>
+      <option value="Ladrillos">Ladrillos</option>
+      <option value="Adoquines / Prefabricados">Adoquines / Prefabricados</option>
+      <option value="Varios productos">Varios productos</option>
+    </select>
+  </div>
+
+  <div className={styles.group}>
+    <label>Cantidad *</label>
+    <input
+      type="number"
+      name="cantidad"
+      value={form.cantidad}
+      onChange={handleChange}
+      placeholder="Cantidad requerida"
+      min="1"
+      required
+    />
+  </div>
+</div>
 
               <div className={styles.group}>
                 <label>Cuéntenos sobre su proyecto *</label>
